@@ -1,0 +1,2812 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kelas VI AKAH · Islamic Center Samarinda</title>
+
+<!-- Google Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,900;1,400;1,600&family=Cinzel:wght@400;500;600;700&family=Amiri:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500;600&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+
+<!-- Font Awesome -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+/* ========== ROOT VARIABLES ========== */
+:root {
+  --bg: #0a0805;
+  --bg2: #0f0c07;
+  --bg3: #13100a;
+  --card: #18130c;
+  --card2: #1d1810;
+  --border: rgba(210,170,90,0.08);
+  --border2: rgba(210,170,90,0.18);
+  --gold: #c8a432;
+  --gold2: #e8c96a;
+  --gold3: #f5e4a0;
+  --cream: #f0e6c8;
+  --cream2: #e8d9a8;
+  --cream3: #d4c080;
+  --gold-dim: rgba(200,164,50,0.12);
+  --gold-glow: rgba(200,164,50,0.06);
+  --islamic: rgba(200,164,50,0.15);
+  --white: #f5edd8;
+  --muted: #6b5f40;
+  --muted2: #9e8c5e;
+  --ff-head: 'Playfair Display', Georgia, serif;
+  --ff-cin: 'Cinzel', serif;
+  --ff-arabic: 'Amiri', serif;
+  --ff-body: 'DM Sans', sans-serif;
+  --ff-mono: 'JetBrains Mono', monospace;
+}
+
+/* ========== RESET & GLOBAL ========== */
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--ff-body);
+  background: var(--bg);
+  color: var(--white);
+  line-height: 1.6;
+  overflow-x: hidden;
+  cursor: none;
+}
+
+body.locked {
+  overflow: hidden;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 3px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--gold);
+}
+
+/* ========== BACKGROUND NOISE & PATTERN ========== */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 9998;
+  opacity: 0.5;
+  mix-blend-mode: overlay;
+}
+
+.islamic-bg {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.025;
+  background-image:
+    repeating-conic-gradient(from 0deg at 50% 50%, transparent 0deg, transparent 30deg, rgba(200,164,50,0.3) 30deg, rgba(200,164,50,0.3) 31deg, transparent 31deg, transparent 60deg),
+    repeating-conic-gradient(from 15deg at 50% 50%, transparent 0deg, transparent 30deg, rgba(200,164,50,0.2) 30deg, rgba(200,164,50,0.2) 31deg, transparent 31deg, transparent 60deg);
+  background-size: 100px 100px, 100px 100px;
+  background-position: 0 0, 50px 50px;
+}
+
+/* ========== CUSTOM CURSOR ========== */
+.cur-dot {
+  width: 8px;
+  height: 8px;
+  background: var(--gold);
+  border-radius: 50%;
+  position: fixed;
+  pointer-events: none;
+  z-index: 9997;
+  transform: translate(-50%, -50%);
+  transition: transform 0.1s, background 0.2s;
+}
+
+.cur-ring {
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--gold);
+  border-radius: 50%;
+  position: fixed;
+  pointer-events: none;
+  z-index: 9996;
+  transform: translate(-50%, -50%);
+  transition: width 0.3s, height 0.3s, opacity 0.3s;
+  opacity: 0.35;
+}
+
+.cur-ring.expand {
+  width: 60px;
+  height: 60px;
+  opacity: 0.12;
+}
+
+/* ========== PROGRESS BAR ========== */
+.progress-line {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--gold), var(--gold2), var(--cream));
+  z-index: 9995;
+  width: 0%;
+  transition: width 0.1s;
+}
+
+/* ========== PASSWORD GATE ========== */
+#passgate {
+  position: fixed;
+  inset: 0;
+  background: var(--bg);
+  z-index: 10000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  transition: opacity 0.9s ease, transform 0.9s ease;
+  overflow: hidden;
+}
+
+#passgate.hide {
+  opacity: 0;
+  transform: scale(1.04);
+  pointer-events: none;
+}
+
+.gate-star-bg {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 15% 15%, rgba(200,164,50,0.05) 0%, transparent 45%),
+    radial-gradient(circle at 85% 85%, rgba(200,164,50,0.04) 0%, transparent 45%);
+  pointer-events: none;
+}
+
+.gate-geo {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  opacity: 0.03;
+}
+
+.gate-geo svg {
+  width: min(700px, 95vw);
+  height: min(700px, 95vw);
+}
+
+.gate-content {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2rem;
+  padding: 3rem 2rem;
+  text-align: center;
+  max-width: 440px;
+  width: 100%;
+}
+
+/* Gate Emblem */
+.gate-emblem {
+  width: 100px;
+  height: 100px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 0.5rem;
+}
+
+.gate-emblem-ring {
+  position: absolute;
+  inset: 0;
+  border: 1px solid rgba(200,164,50,0.25);
+  border-radius: 50%;
+}
+
+.gate-emblem-ring::before {
+  content: '';
+  position: absolute;
+  inset: -7px;
+  border-radius: 50%;
+  border: 1px solid transparent;
+  border-top-color: var(--gold);
+  border-right-color: rgba(200,164,50,0.2);
+  animation: spinSlow 4s linear infinite;
+}
+
+.gate-emblem-ring::after {
+  content: '';
+  position: absolute;
+  inset: -15px;
+  border-radius: 50%;
+  border: 1px solid transparent;
+  border-bottom-color: rgba(200,164,50,0.1);
+  animation: spinSlow 8s linear infinite reverse;
+}
+
+.gate-emblem-icon {
+  font-size: 2.2rem;
+  line-height: 1;
+  filter: drop-shadow(0 0 10px rgba(200,164,50,0.4));
+}
+
+.gate-arabic {
+  font-family: var(--ff-arabic);
+  font-size: 1.2rem;
+  color: var(--gold);
+  opacity: 0.75;
+  direction: rtl;
+  letter-spacing: 0.05em;
+}
+
+.gate-title {
+  font-family: var(--ff-cin);
+  font-size: clamp(1.1rem, 3vw, 1.5rem);
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  color: var(--cream);
+  text-transform: uppercase;
+}
+
+/* Gate Divider */
+.gate-divider {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  width: 100%;
+}
+
+.gate-div-line {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  opacity: 0.3;
+}
+
+.gate-div-gem {
+  width: 6px;
+  height: 6px;
+  background: var(--gold);
+  transform: rotate(45deg);
+  opacity: 0.6;
+}
+
+/* Gate Form */
+.gate-form {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
+.gate-input-wrap {
+  width: 100%;
+  position: relative;
+}
+
+.gate-input-icon {
+  position: absolute;
+  left: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--muted);
+  font-size: 0.75rem;
+  pointer-events: none;
+  transition: color 0.3s;
+}
+
+.gate-input-wrap:focus-within .gate-input-icon {
+  color: var(--gold);
+}
+
+.gate-input {
+  width: 100%;
+  background: var(--card);
+  border: 1px solid var(--border2);
+  color: var(--cream);
+  font-family: var(--ff-mono);
+  font-size: 0.82rem;
+  letter-spacing: 0.1em;
+  padding: 14px 44px 14px 44px;
+  outline: none;
+  transition: border-color 0.3s, box-shadow 0.3s;
+  clip-path: polygon(10px 0%, 100% 0%, calc(100% - 10px) 100%, 0% 100%);
+  text-align: center;
+}
+
+.gate-input::placeholder {
+  color: var(--muted);
+  letter-spacing: 0.15em;
+  font-size: 0.72rem;
+}
+
+.gate-input:focus {
+  border-color: rgba(200,164,50,0.5);
+  box-shadow: 0 0 20px rgba(200,164,50,0.08);
+}
+
+.gate-input.error {
+  border-color: #8b2a2a;
+  animation: shake 0.4s ease;
+}
+
+.gate-input.success {
+  border-color: var(--gold);
+  box-shadow: 0 0 20px rgba(200,164,50,0.15);
+}
+
+.gate-toggle-pw {
+  position: absolute;
+  right: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  color: var(--muted);
+  cursor: pointer;
+  font-size: 0.75rem;
+  transition: color 0.2s;
+  padding: 4px;
+}
+
+.gate-toggle-pw:hover {
+  color: var(--gold);
+}
+
+/* Shake Animation */
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-8px); }
+  40% { transform: translateX(8px); }
+  60% { transform: translateX(-5px); }
+  80% { transform: translateX(5px); }
+}
+
+.gate-clue {
+  font-family: var(--ff-mono);
+  font-size: 0.6rem;
+  color: var(--muted);
+  letter-spacing: 0.15em;
+  text-align: center;
+  line-height: 1.8;
+}
+
+.gate-clue span {
+  color: var(--gold);
+  opacity: 0.7;
+}
+
+.gate-submit {
+  background: transparent;
+  border: 1px solid rgba(200,164,50,0.4);
+  color: var(--gold);
+  font-family: var(--ff-cin);
+  font-size: 0.7rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  padding: 13px 48px;
+  cursor: pointer;
+  transition: all 0.35s;
+  clip-path: polygon(14px 0%, 100% 0%, calc(100% - 14px) 100%, 0% 100%);
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.gate-submit:hover {
+  background: var(--gold);
+  color: var(--bg);
+}
+
+.gate-error-msg {
+  font-family: var(--ff-mono);
+  font-size: 0.62rem;
+  color: #c0504a;
+  letter-spacing: 0.1em;
+  min-height: 1rem;
+  transition: opacity 0.3s;
+  opacity: 0;
+}
+
+.gate-error-msg.show {
+  opacity: 1;
+}
+
+/* ========== SPLASH SCREEN ========== */
+#splash {
+  position: fixed;
+  inset: 0;
+  background: var(--bg);
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  transition: opacity 1s ease, transform 1s ease;
+  overflow: hidden;
+}
+
+#splash.hide {
+  opacity: 0;
+  transform: scale(1.04);
+  pointer-events: none;
+}
+
+.splash-star-bg {
+  position: absolute;
+  inset: 0;
+  opacity: 0.04;
+  background-image:
+    radial-gradient(circle at 20% 20%, rgba(200,164,50,0.6) 0%, transparent 40%),
+    radial-gradient(circle at 80% 80%, rgba(200,164,50,0.4) 0%, transparent 40%),
+    radial-gradient(circle at 50% 50%, rgba(200,164,50,0.2) 0%, transparent 60%);
+}
+
+.splash-ornament {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.splash-ornament svg {
+  width: min(600px, 90vw);
+  height: min(600px, 90vw);
+  opacity: 0.035;
+}
+
+.splash-content {
+  position: relative;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.8rem;
+  padding: 3rem 2rem;
+}
+
+/* Splash Emblem */
+.splash-emblem {
+  width: 120px;
+  height: 120px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.splash-emblem-outer {
+  position: absolute;
+  inset: 0;
+  border: 1px solid rgba(200,164,50,0.3);
+  border-radius: 50%;
+  animation: spinSlow 8s linear infinite;
+}
+
+.splash-emblem-outer::before {
+  content: '';
+  position: absolute;
+  inset: -8px;
+  border: 1px solid rgba(200,164,50,0.15);
+  border-radius: 50%;
+}
+
+/* 8-pointed Star Shape */
+.star-shape {
+  width: 70px;
+  height: 70px;
+  background: transparent;
+  position: relative;
+}
+
+.star-shape::before,
+.star-shape::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: transparent;
+  border: 1.5px solid rgba(200,164,50,0.6);
+}
+
+.star-shape::before {
+  transform: rotate(0deg);
+  clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+  background: rgba(200,164,50,0.15);
+  border: none;
+}
+
+.star-shape::after {
+  transform: rotate(22.5deg);
+  clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+  background: rgba(200,164,50,0.08);
+  border: none;
+}
+
+.splash-arabic {
+  font-family: var(--ff-arabic);
+  font-size: 1.5rem;
+  color: var(--gold);
+  letter-spacing: 0.05em;
+  opacity: 0.85;
+  direction: rtl;
+  line-height: 1.4;
+}
+
+.splash-name {
+  font-family: var(--ff-cin);
+  font-size: clamp(1.6rem, 5vw, 2.4rem);
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: var(--cream);
+  text-transform: uppercase;
+}
+
+.splash-name-sub {
+  font-family: var(--ff-arabic);
+  font-size: 1.1rem;
+  color: var(--gold);
+  font-style: italic;
+  margin-top: -0.8rem;
+}
+
+.splash-year {
+  font-family: var(--ff-mono);
+  font-size: 0.62rem;
+  color: var(--muted);
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+}
+
+.splash-divider {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  width: 100%;
+  max-width: 300px;
+}
+
+.splash-divider-line {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  opacity: 0.4;
+}
+
+.splash-divider-gem {
+  width: 8px;
+  height: 8px;
+  background: var(--gold);
+  transform: rotate(45deg);
+  opacity: 0.7;
+}
+
+.splash-controls {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.2rem;
+}
+
+/* Music Toggle */
+.music-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-family: var(--ff-mono);
+  font-size: 0.68rem;
+  color: var(--muted2);
+  letter-spacing: 0.1em;
+}
+
+.toggle {
+  width: 48px;
+  height: 24px;
+  background: var(--card2);
+  border: 1px solid var(--border2);
+  border-radius: 50px;
+  cursor: pointer;
+  position: relative;
+  transition: background 0.3s, border-color 0.3s;
+}
+
+.toggle.on {
+  background: var(--gold);
+  border-color: var(--gold);
+}
+
+.toggle::after {
+  content: '';
+  width: 16px;
+  height: 16px;
+  background: var(--white);
+  border-radius: 50%;
+  position: absolute;
+  top: 3px;
+  left: 4px;
+  transition: left 0.3s;
+}
+
+.toggle.on::after {
+  left: 28px;
+}
+
+.enter-btn {
+  background: transparent;
+  border: 1px solid rgba(200,164,50,0.3);
+  color: var(--muted2);
+  font-family: var(--ff-cin);
+  font-size: 0.7rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  padding: 14px 44px;
+  cursor: not-allowed;
+  transition: all 0.4s;
+  clip-path: polygon(14px 0%, 100% 0%, calc(100% - 14px) 100%, 0% 100%);
+}
+
+.enter-btn.ready {
+  cursor: pointer;
+  color: var(--gold);
+  border-color: var(--gold);
+}
+
+.enter-btn.ready:hover {
+  background: var(--gold);
+  color: var(--bg);
+}
+
+/* Spin Animation */
+@keyframes spinSlow {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ========== NAVIGATION ========== */
+nav {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  z-index: 1000;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 28px 6%;
+  transition: all 0.5s;
+}
+
+nav.scrolled {
+  background: rgba(10,8,5,0.92);
+  backdrop-filter: blur(20px);
+  padding: 16px 6%;
+  border-bottom: 1px solid var(--border);
+}
+
+.nav-logo {
+  font-family: var(--ff-cin);
+  font-size: 0.75rem;
+  color: var(--gold);
+  text-decoration: none;
+  letter-spacing: 0.2em;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.nav-logo-gem {
+  width: 8px;
+  height: 8px;
+  background: var(--gold);
+  transform: rotate(45deg);
+  opacity: 0.8;
+}
+
+.nav-links {
+  display: flex;
+  gap: 2.5rem;
+  list-style: none;
+}
+
+.nav-links a {
+  color: var(--muted2);
+  text-decoration: none;
+  font-size: 0.7rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-family: var(--ff-cin);
+  transition: color 0.2s;
+  position: relative;
+}
+
+.nav-links a::before {
+  content: '';
+  position: absolute;
+  bottom: -3px;
+  left: 0;
+  width: 0;
+  height: 1px;
+  background: var(--gold);
+  transition: width 0.3s;
+}
+
+.nav-links a:hover {
+  color: var(--gold);
+}
+
+.nav-links a:hover::before {
+  width: 100%;
+}
+
+/* ========== SECTIONS ========== */
+section {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 120px 6%;
+  position: relative;
+  z-index: 1;
+}
+
+.s-label {
+  font-family: var(--ff-mono);
+  font-size: 0.62rem;
+  color: var(--gold);
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  margin-bottom: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+}
+
+.s-label::before {
+  content: '✦';
+  font-size: 0.5rem;
+  color: var(--gold);
+  opacity: 0.7;
+}
+
+.s-label::after {
+  content: '';
+  width: 40px;
+  height: 1px;
+  background: linear-gradient(90deg, var(--gold), transparent);
+  opacity: 0.5;
+}
+
+.s-title {
+  font-family: var(--ff-head);
+  font-size: clamp(2rem, 5vw, 3.8rem);
+  font-weight: 700;
+  line-height: 1.1;
+  margin-bottom: 1.5rem;
+  letter-spacing: -0.01em;
+}
+
+.s-title em {
+  color: var(--gold);
+  font-style: italic;
+  font-weight: 400;
+}
+
+/* ========== HERO SECTION ========== */
+#home {
+  min-height: 100vh;
+  justify-content: center;
+  padding: 0 6%;
+  overflow: hidden;
+}
+
+.hero-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(200,164,50,0.015) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(200,164,50,0.015) 1px, transparent 1px);
+  background-size: 60px 60px;
+  mask-image: radial-gradient(ellipse 80% 80% at 40% 50%, black 30%, transparent 100%);
+}
+
+.hero-arabesque {
+  position: absolute;
+  right: -5%;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 50%;
+  max-width: 600px;
+  opacity: 0.04;
+  pointer-events: none;
+}
+
+.hero-glow {
+  position: absolute;
+  left: -100px;
+  top: 20%;
+  width: 700px;
+  height: 700px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(200,164,50,0.06) 0%, transparent 70%);
+  pointer-events: none;
+  animation: breathe 6s ease-in-out infinite;
+}
+
+@keyframes breathe {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.6;
+  }
+  50% {
+    transform: scale(1.1);
+    opacity: 1;
+  }
+}
+
+.hero-inner {
+  position: relative;
+  z-index: 2;
+  max-width: 860px;
+}
+
+.hero-bismillah {
+  font-family: var(--ff-arabic);
+  font-size: clamp(1.2rem, 3vw, 1.8rem);
+  color: var(--gold);
+  opacity: 0.75;
+  margin-bottom: 2rem;
+  direction: rtl;
+  letter-spacing: 0.05em;
+  animation: riseUp 0.8s ease 0.1s both;
+}
+
+.hero-eyebrow {
+  font-family: var(--ff-mono);
+  font-size: 0.65rem;
+  color: var(--muted2);
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  margin-bottom: 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  animation: riseUp 0.7s ease 0.3s both;
+}
+
+.eyebrow-line {
+  width: 0;
+  height: 1px;
+  background: linear-gradient(90deg, var(--gold), transparent);
+  animation: expandLine 0.8s ease 0.6s forwards;
+}
+
+@keyframes expandLine {
+  to {
+    width: 60px;
+  }
+}
+
+.hero-name-block {
+  animation: riseUp 0.8s ease 0.5s both;
+}
+
+.hero-kelas {
+  font-family: var(--ff-cin);
+  font-size: clamp(0.9rem, 1.8vw, 1.1rem);
+  font-weight: 400;
+  color: var(--muted2);
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  display: block;
+  margin-bottom: 0.3rem;
+}
+
+.hero-number {
+  font-family: var(--ff-head);
+  font-size: clamp(5rem, 14vw, 11rem);
+  font-weight: 900;
+  line-height: 0.85;
+  letter-spacing: -0.04em;
+  color: var(--cream);
+  display: block;
+}
+
+.hero-number .gold-vi {
+  color: var(--gold);
+  font-style: italic;
+  font-weight: 400;
+  position: relative;
+}
+
+.hero-number .gold-vi::after {
+  content: '';
+  position: absolute;
+  bottom: 8px;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(90deg, var(--gold), transparent);
+  opacity: 0.5;
+}
+
+.hero-akah {
+  font-family: var(--ff-cin);
+  font-size: clamp(1.8rem, 5vw, 3.5rem);
+  font-weight: 600;
+  color: var(--cream2);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  display: block;
+  margin-top: 0.3rem;
+}
+
+.hero-tags-row {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  margin: 2rem 0;
+  animation: riseUp 0.7s ease 0.8s both;
+}
+
+.h-line {
+  width: 40px;
+  height: 1px;
+  background: var(--border2);
+}
+
+.hero-tags {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.h-tag {
+  font-family: var(--ff-mono);
+  font-size: 0.6rem;
+  color: var(--muted2);
+  letter-spacing: 0.1em;
+  padding: 5px 14px;
+  border: 1px solid var(--border);
+  transition: all 0.3s;
+}
+
+.h-tag:hover {
+  color: var(--gold);
+  border-color: rgba(200,164,50,0.3);
+}
+
+.hero-bio {
+  max-width: 500px;
+  color: var(--muted2);
+  font-size: 0.9rem;
+  line-height: 1.85;
+  margin-bottom: 2.5rem;
+  animation: riseUp 0.7s ease 1s both;
+}
+
+.hero-cta {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+  animation: riseUp 0.7s ease 1.2s both;
+}
+
+/* Buttons */
+.btn-gold {
+  background: transparent;
+  border: 1px solid var(--gold);
+  color: var(--gold);
+  font-family: var(--ff-cin);
+  font-size: 0.68rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  padding: 14px 36px;
+  text-decoration: none;
+  cursor: pointer;
+  transition: all 0.3s;
+  clip-path: polygon(12px 0%, 100% 0%, calc(100% - 12px) 100%, 0% 100%);
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.btn-gold:hover {
+  background: var(--gold);
+  color: var(--bg);
+  transform: translateY(-2px);
+}
+
+.btn-line {
+  background: transparent;
+  border: 1px solid var(--border2);
+  color: var(--muted2);
+  font-family: var(--ff-cin);
+  font-size: 0.68rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  padding: 14px 36px;
+  text-decoration: none;
+  cursor: pointer;
+  transition: all 0.3s;
+  clip-path: polygon(12px 0%, 100% 0%, calc(100% - 12px) 100%, 0% 100%);
+}
+
+.btn-line:hover {
+  color: var(--gold);
+  border-color: rgba(200,164,50,0.4);
+  transform: translateY(-2px);
+}
+
+.hero-scroll-hint {
+  position: absolute;
+  bottom: 3rem;
+  left: 6%;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  font-family: var(--ff-mono);
+  font-size: 0.6rem;
+  color: var(--muted);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.scroll-tick {
+  width: 1px;
+  height: 40px;
+  background: linear-gradient(to bottom, transparent, var(--gold));
+  animation: tickPulse 2s ease-in-out infinite;
+}
+
+@keyframes tickPulse {
+  0%, 100% {
+    opacity: 0.3;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes riseUp {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ========== ORNAMENT DIVIDER ========== */
+.ornament-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  padding: 2rem 6%;
+}
+
+.orn-line {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  opacity: 0.2;
+}
+
+.orn-center {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  color: var(--gold);
+  opacity: 0.5;
+  font-size: 0.8rem;
+}
+
+/* ========== ABOUT SECTION ========== */
+#about {
+  background: var(--bg2);
+}
+
+.about-layout {
+  display: grid;
+  grid-template-columns: 360px 1fr;
+  gap: 6rem;
+  align-items: start;
+  margin-top: 3rem;
+}
+
+/* Portrait Frame */
+.portrait-wrap {
+  position: relative;
+}
+
+.portrait-islamic-frame {
+  position: absolute;
+  inset: -16px;
+  border: 1px solid rgba(200,164,50,0.2);
+  pointer-events: none;
+  z-index: 3;
+}
+
+.portrait-islamic-frame::before {
+  content: '';
+  position: absolute;
+  inset: 6px;
+  border: 1px solid rgba(200,164,50,0.1);
+}
+
+.portrait-islamic-frame::after {
+  content: '✦';
+  position: absolute;
+  top: -8px;
+  left: 50%;
+  transform: translateX(-50%);
+  color: var(--gold);
+  font-size: 0.7rem;
+  background: var(--bg2);
+  padding: 0 6px;
+}
+
+.portrait-corner {
+  position: absolute;
+  width: 24px;
+  height: 24px;
+  border-color: var(--gold);
+  border-style: solid;
+  opacity: 0.5;
+  z-index: 4;
+}
+
+.portrait-corner.tl {
+  top: -4px;
+  left: -4px;
+  border-width: 1px 0 0 1px;
+}
+
+.portrait-corner.tr {
+  top: -4px;
+  right: -4px;
+  border-width: 1px 1px 0 0;
+}
+
+.portrait-corner.bl {
+  bottom: 54px;
+  left: -4px;
+  border-width: 0 0 1px 1px;
+}
+
+.portrait-corner.br {
+  bottom: 54px;
+  right: -4px;
+  border-width: 0 1px 1px 0;
+}
+
+.portrait-box {
+  aspect-ratio: 3/4;
+  max-height: 440px;
+  overflow: hidden;
+  position: relative;
+  background: var(--card);
+}
+
+.portrait-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: sepia(15%) contrast(1.05);
+  transition: filter 0.6s, transform 0.6s;
+}
+
+.portrait-box:hover img {
+  filter: sepia(0%) contrast(1.1);
+  transform: scale(1.03);
+}
+
+.portrait-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(10,8,5,0.85) 0%, transparent 50%);
+  pointer-events: none;
+}
+
+.portrait-caption {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 1.5rem;
+  z-index: 2;
+}
+
+.portrait-cap-arabic {
+  font-family: var(--ff-arabic);
+  font-size: 1rem;
+  color: var(--gold);
+  opacity: 0.7;
+  direction: rtl;
+  margin-bottom: 0.3rem;
+}
+
+.portrait-cap-name {
+  font-family: var(--ff-cin);
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  color: var(--cream);
+}
+
+.portrait-cap-sub {
+  font-family: var(--ff-mono);
+  font-size: 0.58rem;
+  color: var(--muted2);
+  letter-spacing: 0.2em;
+  margin-top: 4px;
+}
+
+/* Stats Grid */
+.about-stats-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  margin-top: 1px;
+  border: 1px solid var(--border);
+  background: var(--border);
+  gap: 1px;
+}
+
+.a-stat {
+  background: var(--card);
+  padding: 1.2rem;
+  text-align: center;
+  transition: background 0.3s;
+  position: relative;
+  overflow: hidden;
+}
+
+.a-stat::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 20px;
+  height: 1px;
+  background: var(--gold);
+  opacity: 0.3;
+}
+
+.a-stat:hover {
+  background: var(--card2);
+}
+
+.a-stat-n {
+  font-family: var(--ff-head);
+  font-size: 1.9rem;
+  font-weight: 700;
+  color: var(--gold);
+  line-height: 1;
+}
+
+.a-stat-l {
+  font-family: var(--ff-mono);
+  font-size: 0.55rem;
+  color: var(--muted);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin-top: 4px;
+}
+
+/* About Body */
+.about-body p {
+  color: var(--muted2);
+  line-height: 1.85;
+  font-size: 0.9rem;
+  margin-bottom: 1.2rem;
+}
+
+.about-body em {
+  font-family: var(--ff-arabic);
+  color: var(--gold);
+  font-style: italic;
+  font-size: 1.05em;
+}
+
+/* Skill Bars */
+.skill-bars {
+  margin-top: 2rem;
+}
+
+.skill-item {
+  margin-bottom: 1.4rem;
+}
+
+.skill-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.5rem;
+}
+
+.skill-name {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.78rem;
+  color: var(--muted2);
+  font-family: var(--ff-cin);
+  letter-spacing: 0.05em;
+}
+
+.skill-name i {
+  color: var(--gold);
+  font-size: 0.7rem;
+}
+
+.skill-pct {
+  font-family: var(--ff-mono);
+  font-size: 0.65rem;
+  color: var(--muted);
+}
+
+.skill-track {
+  height: 1px;
+  background: var(--border2);
+  position: relative;
+}
+
+.skill-fill {
+  height: 1px;
+  background: linear-gradient(90deg, var(--gold), var(--gold2));
+  width: 0;
+  transition: width 1.5s cubic-bezier(0.16, 1, 0.3, 1);
+  position: relative;
+}
+
+.skill-fill::after {
+  content: '◆';
+  position: absolute;
+  right: -5px;
+  top: -5px;
+  font-size: 0.5rem;
+  color: var(--gold2);
+  filter: drop-shadow(0 0 4px var(--gold));
+}
+
+/* About Right Columns */
+.about-right-cols {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+  align-items: start;
+}
+
+@media (max-width: 700px) {
+  .about-right-cols {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Hobby Panel */
+.hobby-panel {
+  background: var(--card);
+  border: 1px solid var(--border2);
+  padding: 2rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.hobby-panel::before {
+  content: '✦';
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  color: var(--gold);
+  opacity: 0.15;
+  font-size: 2rem;
+}
+
+.hobby-panel-title {
+  font-family: var(--ff-cin);
+  font-size: 0.65rem;
+  letter-spacing: 0.25em;
+  color: var(--gold);
+  text-transform: uppercase;
+  margin-bottom: 1.5rem;
+  padding-bottom: 0.8rem;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.hobby-items {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+}
+
+.hobby-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 0.82rem;
+  color: var(--muted2);
+  transition: all 0.2s;
+  padding: 0.6rem 0.8rem;
+  border: 1px solid transparent;
+}
+
+.hobby-item:hover {
+  color: var(--cream);
+  border-color: var(--border);
+  background: rgba(200,164,50,0.04);
+}
+
+.hobby-icon {
+  width: 32px;
+  height: 32px;
+  background: var(--gold-dim);
+  border: 1px solid var(--border2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.85rem;
+  flex-shrink: 0;
+}
+
+/* ========== WHAT IS CLASS SECTION ========== */
+#whatisclass {
+  background: var(--bg);
+}
+
+.class-info-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  margin-top: 3rem;
+  align-items: start;
+}
+
+.class-desc-box {
+  position: relative;
+}
+
+.class-desc-box p {
+  color: var(--muted2);
+  line-height: 1.9;
+  font-size: 0.9rem;
+  margin-bottom: 1.2rem;
+}
+
+.class-desc-box em {
+  color: var(--gold);
+  font-family: var(--ff-arabic);
+  font-style: italic;
+}
+
+.class-quote {
+  font-family: var(--ff-arabic);
+  font-size: 1.3rem;
+  color: var(--gold);
+  direction: rtl;
+  text-align: right;
+  margin: 2rem 0;
+  padding: 1.5rem;
+  border-right: 2px solid var(--gold);
+  background: rgba(200,164,50,0.04);
+  opacity: 0.8;
+}
+
+/* Stats Panel */
+.stats-panel {
+  background: var(--card);
+  border: 1px solid var(--border2);
+  padding: 2.5rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.stats-panel::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at top right, rgba(200,164,50,0.04) 0%, transparent 60%);
+  pointer-events: none;
+}
+
+.stats-panel-title {
+  font-family: var(--ff-cin);
+  font-size: 0.65rem;
+  letter-spacing: 0.25em;
+  color: var(--gold);
+  text-transform: uppercase;
+  margin-bottom: 2rem;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.stats-panel-title::before {
+  content: '◆';
+  font-size: 0.5rem;
+}
+
+.stat-item {
+  margin-bottom: 2rem;
+}
+
+.stat-label-row {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 0.6rem;
+}
+
+.stat-label {
+  font-family: var(--ff-cin);
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  color: var(--cream2);
+}
+
+.stat-value {
+  font-family: var(--ff-head);
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--gold);
+}
+
+.stat-track {
+  height: 2px;
+  background: var(--border2);
+  position: relative;
+  overflow: hidden;
+}
+
+.stat-fill {
+  height: 2px;
+  background: linear-gradient(90deg, var(--gold), var(--gold2));
+  width: 0;
+  transition: width 1.8s cubic-bezier(0.16, 1, 0.3, 1);
+  position: relative;
+}
+
+.stat-fill::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: 20px;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, var(--gold3));
+  opacity: 0.6;
+}
+
+/* ========== GALLERY SECTION ========== */
+#gallery {
+  background: var(--bg2);
+}
+
+.gallery-intro {
+  color: var(--muted2);
+  font-size: 0.9rem;
+  line-height: 1.8;
+  max-width: 600px;
+  margin-bottom: 3rem;
+}
+
+/* Police Tape for Missing Photos */
+.police-scene {
+  position: relative;
+  min-height: 380px;
+  border: 1px solid rgba(200,164,50,0.15);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: repeating-linear-gradient(
+    -45deg,
+    rgba(0,0,0,0) 0px,
+    rgba(0,0,0,0) 18px,
+    rgba(245,216,0,0.02) 18px,
+    rgba(245,216,0,0.02) 36px
+  );
+}
+
+.police-tape-wrap {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-around;
+  pointer-events: none;
+}
+
+.police-tape {
+  background: #c8a432;
+  color: #0a0805;
+  font-family: var(--ff-mono);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  padding: 7px 0;
+  white-space: nowrap;
+  width: 200%;
+  box-shadow: 0 2px 12px rgba(200,164,50,0.25);
+}
+
+.tape1 {
+  transform: rotate(-3deg);
+  animation: tapeScroll1 14s linear infinite;
+}
+
+.tape2 {
+  transform: rotate(2deg);
+  animation: tapeScroll2 20s linear infinite;
+}
+
+.tape3 {
+  transform: rotate(-2deg);
+  animation: tapeScroll3 17s linear infinite;
+}
+
+@keyframes tapeScroll1 {
+  from {
+    transform: rotate(-3deg) translateX(0%);
+  }
+  to {
+    transform: rotate(-3deg) translateX(-50%);
+  }
+}
+
+@keyframes tapeScroll2 {
+  from {
+    transform: rotate(2deg) translateX(-50%);
+  }
+  to {
+    transform: rotate(2deg) translateX(0%);
+  }
+}
+
+@keyframes tapeScroll3 {
+  from {
+    transform: rotate(-2deg) translateX(0%);
+  }
+  to {
+    transform: rotate(-2deg) translateX(-50%);
+  }
+}
+
+.police-inner {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  background: rgba(10,8,5,0.88);
+  border: 1px solid rgba(200,164,50,0.25);
+  padding: 2.5rem 3.5rem;
+  backdrop-filter: blur(8px);
+}
+
+.police-icon {
+  font-size: 2.5rem;
+  margin-bottom: 1rem;
+}
+
+.police-msg {
+  font-family: var(--ff-head);
+  font-size: 1.5rem;
+  font-style: italic;
+  font-weight: 400;
+  color: var(--cream);
+  margin-bottom: 0.5rem;
+}
+
+.police-sub {
+  font-family: var(--ff-mono);
+  font-size: 0.62rem;
+  color: var(--muted);
+  letter-spacing: 0.1em;
+  line-height: 1.7;
+}
+
+/* Photo Grid */
+.photo-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 1px;
+  background: var(--border);
+  border: 1px solid var(--border);
+  margin-top: 2rem;
+}
+
+.photo-cell {
+  aspect-ratio: 4/3;
+  overflow: hidden;
+  position: relative;
+  background: var(--card);
+}
+
+.photo-cell img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: sepia(10%) contrast(1.05);
+  transition: all 0.5s;
+}
+
+.photo-cell:hover img {
+  filter: sepia(0%) contrast(1.1);
+  transform: scale(1.05);
+}
+
+.photo-cell-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(10,8,5,0.7) 0%, transparent 50%);
+  opacity: 0;
+  transition: opacity 0.3s;
+  display: flex;
+  align-items: flex-end;
+  padding: 1rem;
+}
+
+.photo-cell:hover .photo-cell-overlay {
+  opacity: 1;
+}
+
+.photo-cell-label {
+  font-family: var(--ff-mono);
+  font-size: 0.6rem;
+  color: var(--gold);
+  letter-spacing: 0.1em;
+}
+
+/* ========== QUOTE BLOCK ========== */
+.quote-block {
+  padding: 7rem 6%;
+  text-align: center;
+  background: var(--bg3);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  position: relative;
+  overflow: hidden;
+}
+
+.quote-ornament-top,
+.quote-ornament-bottom {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  color: var(--gold);
+  opacity: 0.2;
+  font-size: 1.2rem;
+  letter-spacing: 1rem;
+}
+
+.quote-ornament-top {
+  top: 2rem;
+}
+
+.quote-ornament-bottom {
+  bottom: 2rem;
+}
+
+.quote-arabic {
+  font-family: var(--ff-arabic);
+  font-size: clamp(1rem, 2.5vw, 1.4rem);
+  color: var(--gold);
+  opacity: 0.7;
+  margin-bottom: 1.5rem;
+  direction: rtl;
+}
+
+.quote-text {
+  font-family: var(--ff-head);
+  font-size: clamp(1.3rem, 3vw, 2.2rem);
+  font-style: italic;
+  font-weight: 400;
+  color: var(--cream);
+  max-width: 700px;
+  margin: 0 auto 1rem;
+  line-height: 1.6;
+}
+
+.quote-author {
+  font-family: var(--ff-mono);
+  font-size: 0.62rem;
+  color: var(--muted);
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+}
+
+.quote-author::before,
+.quote-author::after {
+  content: '';
+  width: 24px;
+  height: 1px;
+  background: var(--muted);
+  opacity: 0.4;
+}
+
+/* ========== SKILLS SECTION ========== */
+#skills {
+  background: var(--bg);
+}
+
+.skills-two-col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  margin-top: 3rem;
+  align-items: start;
+}
+
+.skill-cats {
+  display: flex;
+  flex-direction: column;
+  gap: 2.5rem;
+}
+
+.skill-cat-title {
+  font-family: var(--ff-cin);
+  font-size: 0.62rem;
+  color: var(--gold);
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  margin-bottom: 1rem;
+  padding-bottom: 0.6rem;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.skill-cat-title::before {
+  content: '✦';
+  font-size: 0.45rem;
+}
+
+.skill-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.skill-pill {
+  border: 1px solid var(--border2);
+  padding: 6px 16px;
+  font-size: 0.78rem;
+  color: var(--muted2);
+  font-family: var(--ff-body);
+  transition: all 0.2s;
+  cursor: default;
+  font-weight: 500;
+}
+
+.skill-pill:hover {
+  border-color: rgba(200,164,50,0.4);
+  color: var(--gold);
+  background: var(--gold-glow);
+}
+
+/* Skills Photo Column */
+.skills-photo-col {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.skills-photo-title {
+  font-family: var(--ff-cin);
+  font-size: 0.65rem;
+  letter-spacing: 0.25em;
+  color: var(--gold);
+  text-transform: uppercase;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-bottom: 0.6rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.skills-photo-title::before {
+  content: '✦';
+  font-size: 0.45rem;
+}
+
+.mini-photo-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1px;
+  background: var(--border);
+  border: 1px solid var(--border);
+}
+
+.mini-photo-cell {
+  aspect-ratio: 4/3;
+  overflow: hidden;
+  background: var(--card);
+  position: relative;
+}
+
+.mini-photo-cell img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: sepia(15%);
+  transition: all 0.4s;
+}
+
+.mini-photo-cell:hover img {
+  filter: sepia(0%);
+  transform: scale(1.06);
+}
+
+.mini-photo-no-img {
+  width: 100%;
+  height: 100%;
+  min-height: 120px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.mini-photo-no-img .np-num {
+  font-family: var(--ff-head);
+  font-size: 2rem;
+  font-weight: 700;
+  color: rgba(200,164,50,0.12);
+}
+
+.mini-photo-no-img .np-lbl {
+  font-family: var(--ff-mono);
+  font-size: 0.5rem;
+  color: var(--muted);
+  letter-spacing: 0.15em;
+}
+
+/* ========== CONTACT SECTION ========== */
+#contact {
+  background: var(--bg2);
+  align-items: center;
+  text-align: center;
+  min-height: 70vh;
+}
+
+.contact-inner {
+  max-width: 640px;
+  margin: 0 auto;
+}
+
+.contact-arabic {
+  font-family: var(--ff-arabic);
+  font-size: 1.2rem;
+  color: var(--gold);
+  opacity: 0.65;
+  margin-bottom: 0.5rem;
+  direction: rtl;
+}
+
+.contact-headline {
+  font-family: var(--ff-head);
+  font-size: clamp(2.8rem, 8vw, 5.5rem);
+  font-weight: 900;
+  line-height: 0.95;
+  letter-spacing: -0.02em;
+  margin: 1.5rem 0;
+}
+
+.contact-headline em {
+  color: var(--gold);
+  font-style: italic;
+  font-weight: 400;
+  display: block;
+}
+
+.contact-sub {
+  color: var(--muted2);
+  font-size: 0.88rem;
+  line-height: 1.7;
+  margin-bottom: 3rem;
+}
+
+.ig-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  padding: 18px 44px;
+  background: linear-gradient(135deg, var(--gold), var(--gold2));
+  color: var(--bg);
+  font-family: var(--ff-cin);
+  font-size: 0.72rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: all 0.3s;
+  clip-path: polygon(14px 0%, 100% 0%, calc(100% - 14px) 100%, 0% 100%);
+  font-weight: 600;
+}
+
+.ig-cta:hover {
+  background: linear-gradient(135deg, var(--gold2), var(--gold3));
+  transform: translateY(-2px);
+  box-shadow: 0 8px 30px rgba(200,164,50,0.3);
+}
+
+.contact-note {
+  font-family: var(--ff-mono);
+  font-size: 0.62rem;
+  color: var(--muted);
+  letter-spacing: 0.15em;
+  margin-top: 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.8rem;
+}
+
+/* ========== FOOTER ========== */
+footer {
+  padding: 2.5rem 6%;
+  border-top: 1px solid var(--border);
+  background: var(--bg);
+  position: relative;
+  z-index: 1;
+}
+
+.footer-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.footer-logo {
+  font-family: var(--ff-cin);
+  font-size: 0.75rem;
+  color: var(--gold);
+  letter-spacing: 0.2em;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.footer-center {
+  text-align: center;
+}
+
+.footer-arabic {
+  font-family: var(--ff-arabic);
+  font-size: 0.9rem;
+  color: var(--gold);
+  opacity: 0.5;
+  direction: rtl;
+}
+
+footer span {
+  font-family: var(--ff-mono);
+  font-size: 0.6rem;
+  color: var(--muted);
+  letter-spacing: 0.1em;
+}
+
+.f-gold {
+  color: var(--gold);
+}
+
+/* ========== FADE-UP ANIMATION ========== */
+.fu {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.fu.in {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.fu.d1 {
+  transition-delay: 0.08s;
+}
+
+.fu.d2 {
+  transition-delay: 0.16s;
+}
+
+.fu.d3 {
+  transition-delay: 0.24s;
+}
+
+/* ========== RESPONSIVE ========== */
+@media (max-width: 960px) {
+  .about-layout {
+    grid-template-columns: 1fr;
+    gap: 3rem;
+  }
+
+  .portrait-box {
+    max-height: 280px;
+    aspect-ratio: 16/9;
+  }
+
+  .class-info-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .skills-two-col {
+    grid-template-columns: 1fr;
+  }
+
+  .about-right-cols {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  section {
+    padding: 100px 5%;
+  }
+
+  nav {
+    padding: 16px 5%;
+  }
+
+  .nav-links {
+    gap: 1.2rem;
+  }
+
+  .nav-links a {
+    font-size: 0.62rem;
+  }
+
+  footer {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .hero-number {
+    font-size: clamp(4rem, 16vw, 8rem);
+  }
+}
+</style>
+</head>
+<body class="locked">
+
+<!-- Progress Bar & Custom Cursor -->
+<div class="progress-line" id="progressLine"></div>
+<div class="cur-dot" id="curDot"></div>
+<div class="cur-ring" id="curRing"></div>
+<div class="islamic-bg"></div>
+
+<!-- ========== PASSWORD GATE ========== -->
+<div id="passgate">
+  <div class="gate-star-bg"></div>
+  <div class="gate-geo" aria-hidden="true">
+    <svg viewBox="0 0 500 500" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <g stroke="#c8a432" stroke-width="0.6">
+        <polygon points="250,50 270,200 400,100 290,230 420,250 290,270 400,400 270,300 250,450 230,300 100,400 210,270 80,250 210,230 100,100 230,200"/>
+        <circle cx="250" cy="250" r="190"/>
+        <circle cx="250" cy="250" r="150"/>
+        <circle cx="250" cy="250" r="100"/>
+        <circle cx="250" cy="250" r="50"/>
+        <line x1="250" y1="60" x2="250" y2="440"/>
+        <line x1="60" y1="250" x2="440" y2="250"/>
+        <line x1="114" y1="114" x2="386" y2="386"/>
+        <line x1="386" y1="114" x2="114" y2="386"/>
+      </g>
+    </svg>
+  </div>
+  <div class="gate-content">
+    <div class="gate-emblem">
+      <div class="gate-emblem-ring"></div>
+      <div class="gate-emblem-icon">🔐</div>
+    </div>
+    <div class="gate-arabic">بِسْمِ اللَّهِ</div>
+    <div class="gate-title">Masukkan Kode</div>
+    <div class="gate-divider">
+      <div class="gate-div-line"></div>
+      <div class="gate-div-gem"></div>
+      <div class="gate-div-line"></div>
+    </div>
+    <div class="gate-form">
+      <div class="gate-input-wrap">
+        <i class="fas fa-lock gate-input-icon"></i>
+        <input type="password" id="gateInput" class="gate-input" placeholder="Ketik kode di sini..." autocomplete="off" spellcheck="false">
+        <button class="gate-toggle-pw" id="gatePwToggle" type="button" tabindex="-1">
+          <i class="fas fa-eye" id="gatePwIcon"></i>
+        </button>
+      </div>
+      <div class="gate-clue">Petunjuk: <span>kebersamaan</span></div>
+      <div class="gate-error-msg" id="gateError">✦ Kode salah. Coba lagi.</div>
+      <button class="gate-submit" id="gateSubmit">
+        <i class="fas fa-star" style="font-size:0.55rem;"></i>
+        Masuk
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ========== SPLASH SCREEN ========== -->
+<div id="splash" style="display:none;">
+  <div class="splash-star-bg"></div>
+  <div class="splash-ornament">
+    <svg viewBox="0 0 400 400" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <g stroke="#c8a432" stroke-width="0.5" opacity="0.8">
+        <polygon points="200,40 220,160 320,80 230,180 340,200 230,220 320,320 220,240 200,360 180,240 80,320 170,220 60,200 170,180 80,80 180,160" />
+        <circle cx="200" cy="200" r="150"/>
+        <circle cx="200" cy="200" r="120"/>
+        <circle cx="200" cy="200" r="80"/>
+        <line x1="200" y1="50" x2="200" y2="350"/>
+        <line x1="50" y1="200" x2="350" y2="200"/>
+        <line x1="94" y1="94" x2="306" y2="306"/>
+        <line x1="306" y1="94" x2="94" y2="306"/>
+      </g>
+    </svg>
+  </div>
+
+  <div class="splash-content">
+    <div class="splash-emblem">
+      <div class="splash-emblem-outer"></div>
+      <div class="star-shape"></div>
+    </div>
+    <div class="splash-arabic">بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ</div>
+    <div>
+      <div class="splash-name">Kelas VI AKAH</div>
+      <div class="splash-name-sub">Islamic Center Samarinda · 2026</div>
+    </div>
+    <div class="splash-year">Kenangan Terbaik · Bersama Selamanya</div>
+    <div class="splash-divider">
+      <div class="splash-divider-line"></div>
+      <div class="splash-divider-gem"></div>
+      <div class="splash-divider-line"></div>
+    </div>
+    <div class="splash-controls">
+      <div class="music-row">
+        <span>Musik latar</span>
+        <div class="toggle" id="toggleBtn"></div>
+        <span id="musicLabel">Matikan</span>
+      </div>
+      <button class="enter-btn" id="enterBtn">Masuk ke Kenangan</button>
+    </div>
+  </div>
+</div>
+
+<!-- ========== MAIN CONTENT ========== -->
+<div id="main" style="display:none;">
+
+<!-- Navigation -->
+<nav id="nav">
+  <a href="#home" class="nav-logo">
+    <div class="nav-logo-gem"></div>
+    VI AKAH
+  </a>
+  <ul class="nav-links">
+    <li><a href="#home">Home</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#whatisclass">Kelas</a></li>
+    <li><a href="#gallery">Kenangan</a></li>
+    <li><a href="#skills">Skill</a></li>
+    <li><a href="#contact">Connect</a></li>
+  </ul>
+</nav>
+
+<!-- Hero Section -->
+<section id="home">
+  <div class="hero-grid"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-arabesque" aria-hidden="true">
+    <svg viewBox="0 0 500 500" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <g stroke="#c8a432" stroke-width="0.8">
+        <polygon points="250,50 270,200 400,100 290,230 420,250 290,270 400,400 270,300 250,450 230,300 100,400 210,270 80,250 210,230 100,100 230,200" />
+        <circle cx="250" cy="250" r="190"/>
+        <circle cx="250" cy="250" r="150"/>
+        <circle cx="250" cy="250" r="100"/>
+        <circle cx="250" cy="250" r="50"/>
+        <line x1="250" y1="60" x2="250" y2="440"/>
+        <line x1="60" y1="250" x2="440" y2="250"/>
+        <line x1="114" y1="114" x2="386" y2="386"/>
+        <line x1="386" y1="114" x2="114" y2="386"/>
+        <line x1="250" y1="60" x2="390" y2="390"/>
+        <line x1="250" y1="60" x2="110" y2="390"/>
+      </g>
+    </svg>
+  </div>
+
+  <div class="hero-inner">
+    <div class="hero-bismillah">بِسْمِ اللَّهِ</div>
+    <div class="hero-eyebrow">
+      <div class="eyebrow-line"></div>
+      Islamic Center Samarinda · 2026
+    </div>
+    <div class="hero-name-block">
+      <span class="hero-kelas">Kelas</span>
+      <span class="hero-number"><span class="gold-vi">VI</span></span>
+      <span class="hero-akah">AKAH</span>
+    </div>
+    <div class="hero-tags-row">
+      <div class="h-line"></div>
+      <div class="hero-tags">
+        <span class="h-tag">Ramah</span>
+        <span class="h-tag">Kompak</span>
+        <span class="h-tag">Berprestasi</span>
+        <span class="h-tag">Islami</span>
+        <span class="h-tag">2026</span>
+      </div>
+    </div>
+    <p class="hero-bio">
+      Sebuah kelas yang penuh dengan kenangan indah — keceriaan, kebersamaan, dan semangat belajar yang tak pernah padam. <em style="color:var(--gold); font-family:var(--ff-arabic); font-style:italic;">Kelas VI AKAH, Islamic Center Samarinda.</em>
+    </p>
+    <div class="hero-cta">
+      <a href="#about" class="btn-gold"><i class="fas fa-star" style="font-size:0.6rem;"></i> Tentang Kami</a>
+      <a href="#contact" class="btn-line">Connect →</a>
+    </div>
+  </div>
+  <div class="hero-scroll-hint">
+    <div class="scroll-tick"></div>
+    <span>Scroll</span>
+  </div>
+</section>
+
+<!-- About Section -->
+<section id="about">
+  <div class="s-label fu">02 / Tentang Kelas</div>
+  <div class="s-title fu d1">About <em>Us</em></div>
+
+  <div class="about-layout">
+    <div class="portrait-wrap fu d2">
+      <div class="portrait-islamic-frame">
+        <div class="portrait-corner tl"></div>
+        <div class="portrait-corner tr"></div>
+        <div class="portrait-corner bl"></div>
+        <div class="portrait-corner br"></div>
+      </div>
+      <div class="portrait-box">
+        <img src="k6.jpg" alt="Kelas VI AKAH" onerror="this.style.background='linear-gradient(135deg,#18130c,#0f0c07)'; this.style.display='block'; this.alt='';">
+        <div class="portrait-overlay"></div>
+        <div class="portrait-caption">
+          <div class="portrait-cap-arabic">كَفّ الأَخَوَّة</div>
+          <div class="portrait-cap-name">Kelas VI AKAH</div>
+          <div class="portrait-cap-sub">Islamic Center Samarinda · 2026</div>
+        </div>
+      </div>
+      <div class="about-stats-grid">
+        <div class="a-stat"><div class="a-stat-n">✨</div><div class="a-stat-l">Kompak</div></div>
+        <div class="a-stat"><div class="a-stat-n">📚</div><div class="a-stat-l">Semangat Belajar</div></div>
+        <div class="a-stat"><div class="a-stat-n">🤝</div><div class="a-stat-l">Kebersamaan</div></div>
+        <div class="a-stat"><div class="a-stat-n">☪️</div><div class="a-stat-l">Islami</div></div>
+      </div>
+    </div>
+
+    <div class="about-body fu d3">
+      <div class="about-right-cols">
+        <div>
+          <p>Kelas VI AKAH adalah kelas yang <em>hangat dan ramah</em> — di mana setiap murid saling mendukung dan menghargai satu sama lain. Kami tumbuh bersama dalam suasana yang penuh kasih sayang dan kekeluargaan.</p>
+          <p>Dengan semangat belajar yang tinggi dan kebersamaan yang erat, kelas ini bukan sekadar ruangan belajar, melainkan sebuah <em>rumah kedua</em> yang penuh kenangan tak terlupakan.</p>
+          <p>Dipenuhi dengan tawa, kerja keras, dan doa — Kelas VI AKAH adalah bukti bahwa <em>kebaikan</em> selalu datang bagi mereka yang berjuang bersama.</p>
+
+          <div class="skill-bars">
+            <div class="skill-item">
+              <div class="skill-head">
+                <div class="skill-name"><i class="fas fa-book-open"></i> Semangat Belajar</div>
+                <div class="skill-pct">90%</div>
+              </div>
+              <div class="skill-track"><div class="skill-fill" data-w="90"></div></div>
+            </div>
+            <div class="skill-item">
+              <div class="skill-head">
+                <div class="skill-name"><i class="fas fa-gamepad"></i> Semangat Bermain</div>
+                <div class="skill-pct">94%</div>
+              </div>
+              <div class="skill-track"><div class="skill-fill" data-w="94"></div></div>
+            </div>
+            <div class="skill-item">
+              <div class="skill-head">
+                <div class="skill-name"><i class="fas fa-users"></i> Kebersamaan</div>
+                <div class="skill-pct">∞</div>
+              </div>
+              <div class="skill-track"><div class="skill-fill" data-w="100"></div></div>
+            </div>
+            <div class="skill-item">
+              <div class="skill-head">
+                <div class="skill-name"><i class="fas fa-comments"></i> Diskusi</div>
+                <div class="skill-pct">80%</div>
+              </div>
+              <div class="skill-track"><div class="skill-fill" data-w="80"></div></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="hobby-panel">
+          <div class="hobby-panel-title">✦ Kegiatan Kelas</div>
+          <div class="hobby-items">
+            <div class="hobby-item"><div class="hobby-icon">📖</div><div>Belajar Bersama</div></div>
+            <div class="hobby-item"><div class="hobby-icon">🌙</div><div>Shalat Berjamaah</div></div>
+            <div class="hobby-item"><div class="hobby-icon">⚽</div><div>Olahraga & Games</div></div>
+            <div class="hobby-item"><div class="hobby-icon">🎨</div><div>Seni & Kreasi</div></div>
+            <div class="hobby-item"><div class="hobby-icon">🏆</div><div>Lomba & Prestasi</div></div>
+            <div class="hobby-item"><div class="hobby-icon">🤲</div><div>Doa & Dzikir</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- What is Class Section -->
+<section id="whatisclass">
+  <div class="s-label fu">03 / Identitas</div>
+  <div class="s-title fu d1">Apa itu Kelas <em>VI AKAH</em>?</div>
+
+  <div class="class-info-layout">
+    <div class="class-desc-box fu d2">
+      <div class="class-quote">وَتَعَاوَنُوا عَلَى الْبِرِّ وَالتَّقْوَى</div>
+      <p>Kelas VI AKAH adalah kelas yang berada di <em>Islamic Center Samarinda</em> — salah satu sekolah Islam terkemuka di Kalimantan Timur. Kami adalah keluarga kecil yang lahir dari satu visi: menjadi generasi yang berilmu, berakhlak mulia, dan bermanfaat bagi masyarakat.</p>
+      <p>Dengan bimbingan guru-guru yang luar biasa, kami tumbuh bukan hanya dalam ilmu akademik, tetapi juga dalam <em>karakter islami</em> yang kuat — sabar, jujur, rendah hati, dan penuh kasih.</p>
+      <p>Di sinilah kami menemukan <em>persahabatan tulus</em> yang insyaallah akan terkenang selamanya. Kelas VI AKAH bukan sekadar kelas — ia adalah rumah, keluarga, dan kenangan terbaik masa kecil kami.</p>
+    </div>
+
+    <div class="stats-panel fu d3">
+      <div class="stats-panel-title">Profil Kelas</div>
+      <div class="stat-item">
+        <div class="stat-label-row"><div class="stat-label">Belajar</div><div class="stat-value">90%</div></div>
+        <div class="stat-track"><div class="stat-fill" data-w="90"></div></div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-label-row"><div class="stat-label">Bermain</div><div class="stat-value">94%</div></div>
+        <div class="stat-track"><div class="stat-fill" data-w="94"></div></div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-label-row"><div class="stat-label">Kebersamaan</div><div class="stat-value">∞</div></div>
+        <div class="stat-track"><div class="stat-fill" data-w="100"></div></div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-label-row"><div class="stat-label">Diskusi</div><div class="stat-value">80%</div></div>
+        <div class="stat-track"><div class="stat-fill" data-w="80"></div></div>
+      </div>
+      <div style="margin-top:2rem; padding-top:1.5rem; border-top:1px solid var(--border);">
+        <div style="font-family:var(--ff-mono); font-size:0.58rem; color:var(--muted); letter-spacing:0.15em; margin-bottom:1rem; text-transform:uppercase;">Info Kelas</div>
+        <div style="display:flex; flex-direction:column; gap:0.7rem;">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <span style="font-size:0.8rem; color:var(--muted2); font-family:var(--ff-cin); letter-spacing:0.05em;">Sekolah</span>
+            <span style="font-family:var(--ff-mono); font-size:0.62rem; color:var(--cream);">Islamic Center Samarinda</span>
+          </div>
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <span style="font-size:0.8rem; color:var(--muted2); font-family:var(--ff-cin); letter-spacing:0.05em;">Kota</span>
+            <span style="font-family:var(--ff-mono); font-size:0.62rem; color:var(--cream);">Samarinda, Kalimantan Timur</span>
+          </div>
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <span style="font-size:0.8rem; color:var(--muted2); font-family:var(--ff-cin); letter-spacing:0.05em;">Tahun</span>
+            <span style="font-family:var(--ff-mono); font-size:0.62rem; color:var(--gold);">2025 / 2026</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Quote Block -->
+<div class="quote-block">
+  <div class="quote-ornament-top">✦ &nbsp; ✦ &nbsp; ✦</div>
+  <div class="quote-arabic fu">إِنَّ مَعَ الْعُسْرِ يُسْرًا</div>
+  <div class="quote-text fu d1">"Sesungguhnya bersama kesulitan ada kemudahan — dan bersama kelas ini, segala beban terasa ringan."</div>
+  <div class="quote-author fu d2">Kelas VI AKAH · Islamic Center Samarinda</div>
+  <div class="quote-ornament-bottom">✦ &nbsp; ✦ &nbsp; ✦</div>
+</div>
+
+<!-- Gallery Section -->
+<section id="gallery">
+  <div class="s-label fu">04 / Kenangan</div>
+  <div class="s-title fu d1">Foto <em>Kenangan</em></div>
+  <p class="gallery-intro fu d2">Setiap foto menyimpan satu cerita. Setiap momen adalah hadiah. Inilah kenangan Kelas VI AKAH yang akan selalu kita rindukan.</p>
+
+  <div id="galleryContainer" class="fu d3">
+    <div class="photo-grid">
+      <div class="photo-cell">
+        <img src="k6.jpg" alt="Kelas VI AKAH" onerror="this.parentElement.style.background='var(--card)'; this.style.display='none'; this.nextElementSibling.style.display='flex';">
+        <div class="photo-cell-overlay"><div class="photo-cell-label">Kelas VI AKAH</div></div>
+      </div>
+      <div class="photo-cell">
+        <img src="k6_2.jpg" alt="Kenangan 2" onerror="this.parentElement.innerHTML='<div style=\'width:100%;height:100%;min-height:180px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:0.5rem;\'><div style=\'font-family:var(--ff-head);font-size:2rem;font-weight:700;color:rgba(200,164,50,0.15);\'>02</div><div style=\'font-family:var(--ff-mono);font-size:0.5rem;color:var(--muted);letter-spacing:0.15em;\'>FOTO KENANGAN</div></div>'">
+        <div class="photo-cell-overlay"><div class="photo-cell-label">Kenangan Bersama</div></div>
+      </div>
+      <div class="photo-cell">
+        <img src="k6_3.jpg" alt="Kenangan 3" onerror="this.parentElement.innerHTML='<div style=\'width:100%;height:100%;min-height:180px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:0.5rem;\'><div style=\'font-family:var(--ff-head);font-size:2rem;font-weight:700;color:rgba(200,164,50,0.15);\'>03</div><div style=\'font-family:var(--ff-mono);font-size:0.5rem;color:var(--muted);letter-spacing:0.15em;\'>FOTO KENANGAN</div></div>'">
+        <div class="photo-cell-overlay"><div class="photo-cell-label">Momen Berharga</div></div>
+      </div>
+      <div class="photo-cell">
+        <img src="k6_4.jpg" alt="Kenangan 4" onerror="this.parentElement.innerHTML='<div style=\'width:100%;height:100%;min-height:180px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:0.5rem;\'><div style=\'font-family:var(--ff-head);font-size:2rem;font-weight:700;color:rgba(200,164,50,0.15);\'>04</div><div style=\'font-family:var(--ff-mono);font-size:0.5rem;color:var(--muted);letter-spacing:0.15em;\'>FOTO KENANGAN</div></div>'">
+        <div class="photo-cell-overlay"><div class="photo-cell-label">Saat Berbahagia</div></div>
+      </div>
+      <div class="photo-cell">
+        <img src="k6_5.jpg" alt="Kenangan 5" onerror="this.parentElement.innerHTML='<div style=\'width:100%;height:100%;min-height:180px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:0.5rem;\'><div style=\'font-family:var(--ff-head);font-size:2rem;font-weight:700;color:rgba(200,164,50,0.15);\'>05</div><div style=\'font-family:var(--ff-mono);font-size:0.5rem;color:var(--muted);letter-spacing:0.15em;\'>FOTO KENANGAN</div></div>'">
+        <div class="photo-cell-overlay"><div class="photo-cell-label">Ceria Bersama</div></div>
+      </div>
+      <div class="photo-cell">
+        <img src="k6_6.jpg" alt="Kenangan 6" onerror="this.parentElement.innerHTML='<div style=\'width:100%;height:100%;min-height:180px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:0.5rem;\'><div style=\'font-family:var(--ff-head);font-size:2rem;font-weight:700;color:rgba(200,164,50,0.15);\'>06</div><div style=\'font-family:var(--ff-mono);font-size:0.5rem;color:var(--muted);letter-spacing:0.15em;\'>FOTO KENANGAN</div></div>'">
+        <div class="photo-cell-overlay"><div class="photo-cell-label">Kenangan Indah</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Skills Section -->
+<section id="skills">
+  <div class="s-label fu">05 / Kegiatan</div>
+  <div class="s-title fu d1">Skill &amp; <em>Hobi</em></div>
+
+  <div class="skills-two-col">
+    <div class="skill-cats">
+      <div class="fu">
+        <div class="skill-cat-title">Kegiatan Favorit</div>
+        <div class="skill-pills">
+          <span class="skill-pill">Membaca</span>
+          <span class="skill-pill">Shalat Berjamaah</span>
+          <span class="skill-pill">Olahraga</span>
+          <span class="skill-pill">Bernyanyi</span>
+          <span class="skill-pill">Menggambar</span>
+          <span class="skill-pill">Masak-masakan</span>
+        </div>
+      </div>
+      <div class="fu d1">
+        <div class="skill-cat-title">Makanan Favorit Kelas</div>
+        <div class="skill-pills">
+          <span class="skill-pill">Mie Ayam</span>
+          <span class="skill-pill">Bakso</span>
+          <span class="skill-pill">Nasi Goreng</span>
+          <span class="skill-pill">Soto Samarinda</span>
+          <span class="skill-pill">Jajanan Pasar</span>
+          <span class="skill-pill">Es Teh</span>
+        </div>
+      </div>
+      <div class="fu d2">
+        <div class="skill-cat-title">Mata Pelajaran Favorit</div>
+        <div class="skill-pills">
+          <span class="skill-pill">Quran & Hadist</span>
+          <span class="skill-pill">Matematika</span>
+          <span class="skill-pill">Bahasa Indonesia</span>
+          <span class="skill-pill">IPA</span>
+          <span class="skill-pill">Seni Budaya</span>
+          <span class="skill-pill">Olahraga</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="skills-photo-col fu d2">
+      <div class="skills-photo-title">Foto Kenangan 1 Kelas</div>
+      <div class="mini-photo-grid">
+        <div class="mini-photo-cell">
+          <img src="k6.jpg" alt="Foto kelas" onerror="this.style.display='none'; this.parentElement.innerHTML='<div class=\'mini-photo-no-img\'><div class=\'np-num\'>01</div><div class=\'np-lbl\'>KENANGAN</div></div>'">
+        </div>
+        <div class="mini-photo-cell">
+          <img src="k6_2.jpg" alt="Foto kelas 2" onerror="this.style.display='none'; this.parentElement.innerHTML='<div class=\'mini-photo-no-img\'><div class=\'np-num\'>02</div><div class=\'np-lbl\'>KENANGAN</div></div>'">
+        </div>
+        <div class="mini-photo-cell">
+          <img src="k6_3.jpg" alt="Foto kelas 3" onerror="this.style.display='none'; this.parentElement.innerHTML='<div class=\'mini-photo-no-img\'><div class=\'np-num\'>03</div><div class=\'np-lbl\'>KENANGAN</div></div>'">
+        </div>
+        <div class="mini-photo-cell">
+          <img src="k6_4.jpg" alt="Foto kelas 4" onerror="this.style.display='none'; this.parentElement.innerHTML='<div class=\'mini-photo-no-img\'><div class=\'np-num\'>04</div><div class=\'np-lbl\'>KENANGAN</div></div>'">
+        </div>
+      </div>
+      <div style="font-family:var(--ff-mono); font-size:0.58rem; color:var(--muted); letter-spacing:0.15em; text-align:center; margin-top:0.5rem;">
+        Tambahkan foto k6.jpg, k6_2.jpg, dst. ke folder yang sama
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Contact Section -->
+<section id="contact">
+  <div class="contact-inner">
+    <div class="s-label fu" style="justify-content:center;">06 / Connect</div>
+    <div class="contact-arabic fu">تَوَاصَلُوا</div>
+    <h2 class="contact-headline fu d1">Let's <em>Connect.</em></h2>
+    <p class="contact-sub fu d2">Ikuti perjalanan Kelas VI AKAH — kenangan, cerita, dan momen berharga yang terus bertambah. 🌟</p>
+    <div class="fu d3">
+      <a href="https://www.instagram.com/class.vi_akah?igsh=aHJ1dGYycjA4ZXYz" target="_blank" class="ig-cta">
+        <i class="fab fa-instagram" style="font-size:1.1rem;"></i>
+        @class.vi_akah
+      </a>
+    </div>
+    <div class="contact-note fu" style="transition-delay:0.32s;">
+      <span>✦</span>
+      <span>Islamic Center Samarinda</span>
+      <span>✦</span>
+      <span>Kelas VI AKAH</span>
+      <span>✦</span>
+      <span>2026</span>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-logo"><div class="nav-logo-gem"></div>VI AKAH</div>
+    <div class="footer-center"><div class="footer-arabic">جَزَاكُمُ اللَّهُ خَيْرًا</div></div>
+    <span>© 2026 · <span class="f-gold">Kelas VI AKAH · Islamic Center Samarinda</span></span>
+  </div>
+</footer>
+
+</div><!-- /main -->
+
+<!-- Audio Background -->
+<audio id="bgAudio" loop preload="auto">
+  <source src="w3.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+// ========== PASSWORD GATE FUNCTIONALITY ==========
+const passgate   = document.getElementById('passgate');
+const gateInput  = document.getElementById('gateInput');
+const gateSubmit = document.getElementById('gateSubmit');
+const gateError  = document.getElementById('gateError');
+const gatePwToggle = document.getElementById('gatePwToggle');
+const gatePwIcon   = document.getElementById('gatePwIcon');
+const CORRECT_PW = 'hariwisudakitasemua';
+
+function tryGate() {
+  const val = gateInput.value.trim().toLowerCase();
+  if (val === CORRECT_PW) {
+    gateInput.classList.remove('error');
+    gateInput.classList.add('success');
+    gateError.classList.remove('show');
+    passgate.classList.add('hide');
+    setTimeout(() => {
+      passgate.style.display = 'none';
+      splash.style.display = 'flex';
+    }, 900);
+  } else {
+    gateInput.classList.add('error');
+    gateError.classList.add('show');
+    gateInput.value = '';
+    setTimeout(() => gateInput.classList.remove('error'), 600);
+  }
+}
+
+gateSubmit.addEventListener('click', tryGate);
+gateInput.addEventListener('keydown', e => { if (e.key === 'Enter') tryGate(); });
+gatePwToggle.addEventListener('click', () => {
+  const isHidden = gateInput.type === 'password';
+  gateInput.type = isHidden ? 'text' : 'password';
+  gatePwIcon.className = isHidden ? 'fas fa-eye-slash' : 'fas fa-eye';
+});
+
+// ========== CUSTOM CURSOR ==========
+const dot = document.getElementById('curDot');
+const ring = document.getElementById('curRing');
+let mx = window.innerWidth/2, my = window.innerHeight/2;
+let rx = mx, ry = my;
+
+document.addEventListener('mousemove', e => {
+  mx = e.clientX;
+  my = e.clientY;
+  dot.style.left = mx + 'px';
+  dot.style.top  = my + 'px';
+});
+
+(function raf() {
+  rx += (mx - rx) * 0.1;
+  ry += (my - ry) * 0.1;
+  ring.style.left = rx + 'px';
+  ring.style.top  = ry + 'px';
+  requestAnimationFrame(raf);
+})();
+
+// Cursor effect on hover
+document.querySelectorAll('a, button, .toggle, .skill-pill, .h-tag, .hobby-item').forEach(el => {
+  el.addEventListener('mouseenter', () => {
+    dot.style.transform = 'translate(-50%,-50%) scale(2.5)';
+    ring.classList.add('expand');
+  });
+  el.addEventListener('mouseleave', () => {
+    dot.style.transform = 'translate(-50%,-50%) scale(1)';
+    ring.classList.remove('expand');
+  });
+});
+
+// ========== SPLASH SCREEN ==========
+const splash    = document.getElementById('splash');
+const toggleBtn = document.getElementById('toggleBtn');
+const enterBtn  = document.getElementById('enterBtn');
+const musicLabel= document.getElementById('musicLabel');
+const audio     = document.getElementById('bgAudio');
+const mainEl    = document.getElementById('main');
+let musicOn     = false;
+
+toggleBtn.addEventListener('click', () => {
+  musicOn = !musicOn;
+  toggleBtn.classList.toggle('on', musicOn);
+  if (musicOn) {
+    audio.play().catch(() => {});
+    musicLabel.textContent = 'Nyalakan';
+    enterBtn.classList.add('ready');
+  } else {
+    audio.pause();
+    musicLabel.textContent = 'Matikan';
+    enterBtn.classList.remove('ready');
+  }
+});
+
+enterBtn.addEventListener('click', () => {
+  if (!enterBtn.classList.contains('ready')) return;
+  splash.classList.add('hide');
+  setTimeout(() => {
+    splash.style.display = 'none';
+    mainEl.style.display = 'block';
+    document.body.classList.remove('locked');
+    initMain();
+  }, 1000);
+});
+
+// ========== MAIN PAGE INITIALIZATION ==========
+function initMain() {
+  const nav  = document.getElementById('nav');
+  const prog = document.getElementById('progressLine');
+
+  // Progress bar on scroll
+  window.addEventListener('scroll', () => {
+    const h = document.documentElement.scrollHeight - window.innerHeight;
+    prog.style.width = (window.scrollY / h * 100) + '%';
+    nav.classList.toggle('scrolled', window.scrollY > 60);
+  });
+
+  // Smooth scroll for anchor links
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      e.preventDefault();
+      const target = document.querySelector(a.getAttribute('href'));
+      if (target) target.scrollIntoView({ behavior: 'smooth' });
+    });
+  });
+
+  // Intersection Observer for fade-up animations and skill bars
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      entry.target.classList.add('in');
+      entry.target.querySelectorAll('.skill-fill, .stat-fill').forEach(bar => {
+        const width = bar.getAttribute('data-w');
+        if (width) setTimeout(() => { bar.style.width = width + '%'; }, 300);
+      });
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.fu').forEach(el => observer.observe(el));
+
+  // Parallax effect for hero glow
+  window.addEventListener('scroll', () => {
+    const y = window.scrollY;
+    const glow = document.querySelector('.hero-glow');
+    if (glow) glow.style.transform = `translateY(${y * 0.1}px)`;
+  });
+}
+</script>
+</body>
+</html>
